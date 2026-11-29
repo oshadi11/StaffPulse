@@ -6,6 +6,103 @@
     <title>StaffPulse</title>
 </head>
 <body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">SP</div>
+                <div>
+                    <span class="brand-name">StaffPulse</span>
+                    <span class="brand-tag">Employee Portal</span>
+                </div>
+            </div>
+
+            <button type="button" id="openDrawerBtn" class="btn btn-primary btn-block">
+                + New Employee
+            </button>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">Filter by Department</p>
+                <nav id="deptFilterNav" class="filter-list">
+                    <button type="button" class="filter-item active" data-dept="">All Departments</button>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">Filter by Type</p>
+                <div id="typeFilterNav" class="filter-list">
+                    <button type="button" class="filter-item active" data-type="">All Types</button>
+                    <button type="button" class="filter-item" data-type="Permanent">Permanent</button>
+                    <button type="button" class="filter-item" data-type="Contract">Contract</button>
+                    <button type="button" class="filter-item" data-type="Part-time">Part-time</button>
+                </div>
+            </div>
+        </aside>
+
+
+        <main class="main-area">
+            <header class="topbar">
+                <div>
+                    <h1>Team Directory</h1>
+                    <p class="muted">Manage staff profiles, roles, and compensation</p>
+                </div>
+
+                <div class="topbar-controls">
+                    <input type="search" id="searchInput" class="search-box" placeholder="Search name, email, phone..."
+                        aria-label="Search employees" />
+                    <div class="view-switch" role="group" aria-label="Switch layout view">
+                        <button type="button" id="gridViewBtn" class="switch-btn active">Cards</button>
+                        <button type="button" id="tableViewBtn" class="switch-btn">Table</button>
+                    </div>
+                </div>
+            </header>
+
+            <div id="toastBanner" class="toast hidden" role="alert"></div>
+
+            <section class="kpi-grid" aria-label="Employee Summary">
+                <article class="kpi-card">
+                    <span class="kpi-title">Total Staff</span>
+                    <strong id="kpiTotal" class="kpi-value">0</strong>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-title">Permanent</span>
+                    <strong id="kpiPermanent" class="kpi-value">0</strong>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-title">Departments</span>
+                    <strong id="kpiDepts" class="kpi-value">0</strong>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-title">Monthly Payroll</span>
+                    <strong id="kpiPayroll" class="kpi-value">Rs. 0</strong>
+                </article>
+            </section>
+
+            <!-- Card Grid View -->
+            <section id="cardsContainer" class="employee-grid">
+                <div class="empty-box">Loading team members...</div>
+            </section>
+
+            <!-- Table View (Hidden by default) -->
+            <section id="tableContainer" class="table-card hidden">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Contact</th>
+                                <th>Department &amp; Role</th>
+                                <th>Type</th>
+                                <th>Joined</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
     
 </body>
 </html>
