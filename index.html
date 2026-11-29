@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StaffPulse</title>
 </head>
+
 <body>
     <div class="app-shell">
         <aside class="sidebar">
@@ -103,6 +105,91 @@
             </section>
         </main>
     </div>
-    
+    <div id="drawerOverlay" class="drawer-overlay hidden">
+        <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+            <div class="drawer-header">
+                <div>
+                    <h2 id="drawerTitle">Add Employee</h2>
+                    <p class="muted">Fill in employee details below</p>
+                </div>
+                <button type="button" id="closeDrawerBtn" class="close-btn" aria-label="Close drawer">&times;</button>
+            </div>
+
+            <form id="employeeForm" class="drawer-form" novalidate>
+                <input type="hidden" id="employeeId" />
+
+                <div class="form-row">
+                    <label for="fullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="fullName" maxlength="150" placeholder="e.g. Kasun Perera" required />
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email Address <span class="req">*</span></label>
+                    <input type="email" id="email" placeholder="kasun@company.com" required />
+                </div>
+
+                <div class="form-two-col">
+                    <div class="form-row">
+                        <label for="phone">Phone (10 digits)</label>
+                        <input type="tel" id="phone" maxlength="10" placeholder="0771234567" />
+                    </div>
+
+                    <div class="form-row">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-two-col">
+                    <div class="form-row">
+                        <label for="departmentId">Department</label>
+                        <select id="departmentId">
+                            <option value="">Select Department</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="designationId">Designation</label>
+                        <select id="designationId" disabled>
+                            <option value="">Select Dept First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-two-col">
+                    <div class="form-row">
+                        <label for="employeeType">Employment Type</label>
+                        <select id="employeeType">
+                            <option value="">Select Type</option>
+                            <option value="Permanent">Permanent</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Part-time">Part-time</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="dateOfJoining">Date of Joining</label>
+                        <input type="date" id="dateOfJoining" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="salary">Monthly Salary (Rs.)</label>
+                    <input type="number" id="salary" step="0.01" min="0" placeholder="85000.00" />
+                </div>
+
+                <div class="drawer-footer">
+                    <button type="button" id="cancelDrawerBtn" class="btn btn-ghost">Cancel</button>
+                    <button type="submit" id="submitEmployeeBtn" class="btn btn-primary">Save Employee</button>
+                </div>
+            </form>
+        </aside>
+    </div>
 </body>
+
 </html>
